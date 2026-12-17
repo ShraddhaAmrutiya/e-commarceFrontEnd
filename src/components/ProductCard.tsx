@@ -82,6 +82,7 @@ const ProductCard: FC<Product> = (product) => {
         onClose={() => setIsEnquiryOpen(false)}
         productName={title}
         productImage={imageUrl || undefined}
+        productUrl={`${window.location.origin}/products/${_id}`}
       />
     </motion.div>
   );
