@@ -1,5 +1,6 @@
 ﻿import { FC, useEffect, useRef, useState } from "react";
 import { useAppSelector, useAppDispatch } from "../redux/hooks";
+import { useSearchParams } from "react-router-dom";
 import { addProducts } from "../redux/features/productSlice";
 import ProductCard from "../components/ProductCard";
 import ProductCardSkeleton from "../components/ProductCardSkeleton";
@@ -12,14 +13,20 @@ import { Search, SlidersHorizontal } from "lucide-react";
 const AllProducts: FC = () => {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+  const [searchParams] = useSearchParams();
 
   const [currentProducts, setCurrentProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState(() => searchParams.get("category") || "all");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const hasFetchedRef = useRef(false);
   const didMountRef = useRef(false);
+
+  useEffect(() => {
+    const cat = searchParams.get("category");
+    if (cat) setSelectedCategory(cat);
+  }, [searchParams]);
 
   useEffect(() => {
     if (!didMountRef.current) {
@@ -100,7 +107,8 @@ const AllProducts: FC = () => {
     let filteredProducts = [...allProducts];
 
     if (selectedCategory !== "all") {
-      filteredProducts = filteredProducts.filter((p) => p.category === selectedCategory);
+      const sel = selectedCategory.toLowerCase();
+      filteredProducts = filteredProducts.filter((p) => String(p.category || "").toLowerCase() === sel);
     }
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -119,6 +127,14 @@ const AllProducts: FC = () => {
 
     setCurrentProducts(sortedByDate);
   }, [allProducts, selectedCategory, search]);
+
+  const showGrouped = selectedCategory === "all" && !search.trim();
+  const groupedProducts = categories
+    .map((cat) => ({
+      category: cat,
+      items: currentProducts.filter((p) => String(p.category || "").toLowerCase() === cat.toLowerCase()),
+    }))
+    .filter((g) => g.items.length > 0);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -216,6 +232,37 @@ const AllProducts: FC = () => {
             >
               Clear filters
             </button>
+          </div>
+        ) : showGrouped ? (
+          <div className="space-y-14">
+            {groupedProducts.map((group) => (
+              <section key={group.category}>
+                <div className="flex items-end justify-between gap-4 mb-6">
+                  <div>
+                    <p className="section-kicker mb-2">Category</p>
+                    <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-brand-text">
+                      {group.category}
+                    </h2>
+                  </div>
+                  <button
+                    onClick={() => setSelectedCategory(group.category)}
+                    className="text-sm font-medium text-brand-primary hover:text-brand-accent transition-colors"
+                  >
+                    View all
+                  </button>
+                </div>
+                <motion.div
+                  variants={containerVariants}
+                  initial="hidden"
+                  animate="show"
+                  className="grid gap-6 sm:gap-7 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                >
+                  {group.items.map((product) => (
+                    <ProductCard key={product._id} {...product} rating={product.rating ?? 0} images={product.images} />
+                  ))}
+                </motion.div>
+              </section>
+            ))}
           </div>
         ) : (
           <motion.div

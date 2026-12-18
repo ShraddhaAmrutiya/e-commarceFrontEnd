@@ -57,11 +57,10 @@ const heroImages = [
 ];
 
 const categoryItems = [
-  { name: "Nameplates", image: "/logo1.jpg", filter: "all" },
-  { name: "Wedding Frames", image: "/banner.png", filter: "all" },
-  { name: "Flower Preservation", image: "/mahakumbh.jpg", filter: "all" },
-  { name: "Clocks", image: "/gbkeychains.jpg", filter: "all" },
-  { name: "Mantra Frames", image: "/logo1.jpg", filter: "all" },
+  { name: "Nameplates", image: "/logo1.jpg", category: "Resin Name plate" },
+  { name: "Bouquet Preservation", image: "/mahakumbh.jpg", category: "Boquet preservation" },
+  { name: "Resin Photoframes", image: "/banner.png", category: "Resin Photoframe" },
+  { name: "Resin Clocks", image: "/logo1.jpg", category: "Resin Clock" },
 ];
 
 
@@ -352,12 +351,12 @@ const Home: FC = () => {
             />
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto">
             {categoryItems.map((cat, idx) => (
               <motion.button
                 key={cat.name}
                 variants={reveal}
-                onClick={() => navigate("/products")}
+                onClick={() => navigate(`/products?category=${encodeURIComponent(cat.category)}`)}
                 className="group flex flex-col items-center gap-4 focus:outline-none"
               >
                 <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full p-[3px] bg-gradient-to-br from-brand-accent/70 via-brand-primary/30 to-brand-accent/70 transition-transform duration-400 group-hover:scale-105">
