@@ -1,22 +1,18 @@
-import { FC } from "react";
+﻿import { FC } from "react";
 
 const ProductCardSkeleton: FC = () => {
   return (
-    <div className="group relative bg-white dark:bg-zinc-800 rounded-2xl overflow-hidden shadow-sm border border-zinc-100 dark:border-zinc-700 h-full animate-pulse">
-      {/* Skeleton Image */}
-      <div className="relative overflow-hidden bg-zinc-200 dark:bg-zinc-700 w-full h-64 sm:h-72 md:h-80"></div>
-
-      {/* Skeleton Details */}
-      <div className="p-4 sm:p-5 flex flex-col gap-3">
-        {/* Skeleton Title */}
-        <div className="h-5 bg-zinc-200 dark:bg-zinc-700 rounded-md w-3/4"></div>
-
-        {/* Skeleton Price & Button Area */}
-        <div className="flex items-center justify-between mt-2">
-          {/* Price */}
-          <div className="h-6 bg-zinc-200 dark:bg-zinc-700 rounded-md w-1/3"></div>
-          {/* Button */}
-          <div className="h-8 w-8 bg-zinc-200 dark:bg-zinc-700 rounded-full"></div>
+    <div className="glass-card h-full overflow-hidden animate-pulse">
+      <div className="p-3 pb-0">
+        <div className="aspect-square w-full bg-[rgba(16,35,33,0.08)] dark:bg-[rgba(234,243,241,0.08)] wavy-mask" />
+      </div>
+      <div className="p-5 sm:p-6 space-y-3">
+        <div className="h-5 bg-[rgba(16,35,33,0.08)] dark:bg-[rgba(234,243,241,0.08)] rounded-md w-4/5" />
+        <div className="h-4 bg-[rgba(16,35,33,0.06)] dark:bg-[rgba(234,243,241,0.06)] rounded-md w-full" />
+        <div className="h-4 bg-[rgba(16,35,33,0.06)] dark:bg-[rgba(234,243,241,0.06)] rounded-md w-2/3" />
+        <div className="pt-4 mt-4 border-t border-[var(--border)] flex gap-3">
+          <div className="h-10 bg-[rgba(16,35,33,0.08)] dark:bg-[rgba(234,243,241,0.08)] rounded-full flex-1" />
+          <div className="h-10 w-10 bg-[rgba(16,35,33,0.08)] dark:bg-[rgba(234,243,241,0.08)] rounded-full" />
         </div>
       </div>
     </div>

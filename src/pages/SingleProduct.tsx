@@ -1,4 +1,4 @@
-import { FC, useEffect, useState, useMemo } from "react";
+﻿import { FC, useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { useParams, useNavigate } from "react-router-dom";
 import { Product } from "../models/Product";
@@ -374,7 +374,7 @@ const SingleProduct: FC = () => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5 }}
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-10 overflow-hidden dark:text-white"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-16 overflow-hidden text-brand-text font-poppins"
     >
       {loading && <div>{t("loading")}</div>}
 
@@ -383,11 +383,11 @@ const SingleProduct: FC = () => {
         {/* LEFT SIDE - IMAGE SECTION */}
         <div className="space-y-5">
           {selectedImg && (
-            <div className="relative bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-lg border border-gray-200 dark:border-slate-700">
+            <div className="relative glass-card overflow-hidden !rounded-[28px]">
               <img
                 src={typeof selectedImg === "string" ? selectedImg : URL.createObjectURL(selectedImg)}
                 alt={t("selected")}
-                className="w-full h-[350px] sm:h-[450px] object-cover cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                className="w-full h-[350px] sm:h-[480px] lg:h-[560px] object-cover cursor-zoom-in hover:scale-[1.02] transition duration-500"
                 onClick={() => setIsZoomOpen(true)}
               />
             </div>
@@ -426,7 +426,7 @@ const SingleProduct: FC = () => {
                         }}
                         className="absolute top-1 right-1 bg-red-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
                       >
-                        ✕
+                        âœ•
                       </button>
 
                       <button
@@ -467,7 +467,7 @@ const SingleProduct: FC = () => {
                   }
                 }}
               >
-                <label htmlFor="add-images" className="cursor-pointer text-sm font-medium text-orange-600">
+                <label htmlFor="add-images" className="cursor-pointer text-sm font-medium text-brand-primary">
                   + Add
                 </label>
 
@@ -491,11 +491,11 @@ const SingleProduct: FC = () => {
 
           {/* DELETE CONFIRM */}
           {showDeleteConfirm && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center px-4">
-              <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-xl max-w-sm w-full">
-                <h2 className="text-lg font-semibold mb-2">{t("delete_image")}</h2>
+            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center px-4">
+              <div className="glass-card p-6 max-w-sm w-full bg-[var(--surface-solid)]">
+                <h2 className="text-lg font-playfair font-semibold mb-2 text-brand-text">{t("delete_image")}</h2>
 
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-5">{t("delete_image_confirmation")}</p>
+                <p className="text-sm text-brand-muted mb-5">{t("delete_image_confirmation")}</p>
 
                 <div className="flex justify-end gap-3">
                   <button
@@ -503,7 +503,7 @@ const SingleProduct: FC = () => {
                       setShowDeleteConfirm(false);
                       setImageToDelete(null);
                     }}
-                    className="px-4 py-2 text-sm bg-gray-200 dark:bg-slate-700 rounded-lg"
+                    className="px-4 py-2 text-sm border border-[var(--border)] text-brand-text rounded-full hover:bg-[rgba(201,162,75,0.08)]"
                   >
                     {t("cancel")}
                   </button>
@@ -516,7 +516,7 @@ const SingleProduct: FC = () => {
                         setImageToDelete(null);
                       }
                     }}
-                    className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg"
+                    className="px-4 py-2 text-sm bg-red-600 text-white rounded-full"
                   >
                     {t("delete")}
                   </button>
@@ -527,33 +527,33 @@ const SingleProduct: FC = () => {
         </div>
 
         {/* RIGHT SIDE - PRODUCT DETAILS */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-gray-200 dark:border-slate-700 p-6 sm:p-8">
-          <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-6">{formatProductName(product?.title)}</h1>
+        <div className="glass-card p-6 sm:p-8 lg:p-10">
+          <h1 className="font-playfair text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-brand-text">{formatProductName(product?.title)}</h1>
 
           {/* PRODUCT INFO */}
           {product && (
             <div className="space-y-5">
               {product.brand && (
-                <div className="flex items-start justify-between gap-4 border-b border-gray-100 dark:border-slate-700 pb-3">
-                  <span className="font-semibold text-gray-500 dark:text-gray-300">{t("brand")}</span>
+                <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-3">
+                  <span className="font-semibold text-brand-muted">{t("brand")}</span>
 
-                  <span className="font-medium text-right">{product.brand}</span>
+                  <span className="font-medium text-right text-brand-text">{product.brand}</span>
                 </div>
               )}
 
               {typeof product.category === "object" && product.category?.name && (
-                <div className="flex items-start justify-between gap-4 border-b border-gray-100 dark:border-slate-700 pb-3">
-                  <span className="font-semibold text-gray-500 dark:text-gray-300">{t("category")}</span>
+                <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-3">
+                  <span className="font-semibold text-brand-muted">{t("category")}</span>
 
-                  <span className="font-medium text-right">{product.category.name}</span>
+                  <span className="font-medium text-right text-brand-text">{product.category.name}</span>
                 </div>
               )}
 
               {product.description && (
-                <div className="flex items-start justify-between gap-4 border-b border-gray-100 dark:border-slate-700 pb-3">
-                  <span className="font-semibold text-gray-500 dark:text-gray-300">{t("size of artical")}</span>
+                <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-3">
+                  <span className="font-semibold text-brand-muted">{t("size of artical")}</span>
 
-                  <span className="font-medium text-right">{product.description}</span>
+                  <span className="font-medium text-right text-brand-text">{product.description}</span>
                 </div>
               )}
 
@@ -564,26 +564,26 @@ const SingleProduct: FC = () => {
             </div>
           )}
 
-          {/* ENQUIRY BUTTON */}
-          <div className="mt-8">
+          {/* CUSTOMIZATION & ENQUIRY */}
+          <div className="mt-8 space-y-5">
+            <div className="p-4 rounded-2xl bg-[rgba(201,162,75,0.08)] border border-[var(--border)]">
+              <p className="font-semibold text-brand-text mb-2 font-playfair text-lg">Customization options</p>
+              <ul className="text-sm text-brand-muted space-y-1.5">
+                <li className="flex gap-2"><span className="text-brand-accent">?</span>Personalize with names, dates, photos or flowers</li>
+                <li className="flex gap-2"><span className="text-brand-accent">?</span>Choose colors, size and finish to match your style</li>
+                <li className="flex gap-2"><span className="text-brand-accent">?</span>Gift-ready packaging available on request</li>
+              </ul>
+            </div>
             <button
               onClick={() => setIsEnquiryOpen(true)}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold shadow-lg hover:scale-105 transition-transform duration-300"
+              className="btn-primary w-full sm:w-auto !px-8"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-5 h-5"
-              >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
-              Get Enquiry
+              Enquire on WhatsApp
             </button>
+            <p className="text-xs text-brand-muted">Handcrafted to order. We'll confirm details & pricing on WhatsApp.</p>
           </div>
 
           {/* ADMIN BUTTONS */}
@@ -606,14 +606,14 @@ const SingleProduct: FC = () => {
 
                   setIsModalOpen(true);
                 }}
-                className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium transition"
+                className="px-5 py-3 rounded-full bg-brand-primary text-white font-medium transition hover:opacity-90"
               >
                 {t("edit_product")}
               </button>
 
               <button
                 onClick={() => setIsDeleteModalOpen(true)}
-                className="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-medium transition"
+                className="px-5 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-medium transition"
               >
                 {t("delete_product")}
               </button>
@@ -634,9 +634,9 @@ const SingleProduct: FC = () => {
           setIsModalOpen(false);
           setFormData({});
         }}
-        className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-md max-w-md h-[80vh] mx-auto mt-20 overflow-hidden"
+        className="bg-[var(--surface-solid)] text-brand-text p-6 rounded-3xl shadow-glass border border-[var(--border)] max-w-md h-[80vh] mx-auto mt-20 overflow-hidden"
       >
-        <h2 className="text-xl font-bold mb-4">{t("edit_product")}</h2>
+        <h2 className="text-xl font-playfair font-bold mb-4 text-brand-text">{t("edit_product")}</h2>
 
         <div className="overflow-y-auto h-[calc(100%-2rem)] pr-2 space-y-3">
           <form className="space-y-3">
@@ -651,7 +651,7 @@ const SingleProduct: FC = () => {
                 id="title"
                 value={formData.title || ""}
                 onChange={handleInputChange}
-                className="w-full p-2 border rounded-lg"
+                className="w-full p-2.5 border border-[var(--border)] rounded-xl bg-[var(--bg)] text-brand-text"
                 placeholder="Title"
               />
 
@@ -669,7 +669,7 @@ const SingleProduct: FC = () => {
                 id="description"
                 value={formData.description || ""}
                 onChange={handleInputChange}
-                className="w-full p-2 border rounded-lg"
+                className="w-full p-2.5 border border-[var(--border)] rounded-xl bg-[var(--bg)] text-brand-text"
                 placeholder="Description"
               />
             </div>
@@ -685,7 +685,7 @@ const SingleProduct: FC = () => {
                 id="price"
                 value={formData.price || ""}
                 onChange={handleInputChange}
-                className="w-full p-2 border rounded-lg"
+                className="w-full p-2.5 border border-[var(--border)] rounded-xl bg-[var(--bg)] text-brand-text"
                 placeholder="Price"
               />
             </div>
@@ -717,7 +717,7 @@ const SingleProduct: FC = () => {
                 id="discountPercentage"
                 value={formData.discountPercentage}
                 onChange={handleInputChange}
-                className="w-full p-2 border rounded-lg"
+                className="w-full p-2.5 border border-[var(--border)] rounded-xl bg-[var(--bg)] text-brand-text"
                 placeholder="Discount %"
                 min="0"
                 max="100"
@@ -752,7 +752,7 @@ const SingleProduct: FC = () => {
                 id="brand"
                 value={formData.brand || ""}
                 onChange={handleInputChange}
-                className="w-full p-2 border rounded-lg"
+                className="w-full p-2.5 border border-[var(--border)] rounded-xl bg-[var(--bg)] text-brand-text"
                 placeholder="Brand"
               />
             </div>
@@ -761,7 +761,7 @@ const SingleProduct: FC = () => {
               <button
                 type="button"
                 onClick={handleUpdateProduct}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-xl"
+                className="w-full btn-primary !py-2.5 justify-center"
               >
                 {t("update")}
               </button>
@@ -769,7 +769,7 @@ const SingleProduct: FC = () => {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-full bg-gray-600 hover:bg-gray-700 text-white p-2 rounded-xl"
+                className="w-full btn-outline !py-2.5 justify-center"
               >
                 {t("cancel")}
               </button>
@@ -782,14 +782,14 @@ const SingleProduct: FC = () => {
       <Modal
         isOpen={isDeleteModalOpen}
         onRequestClose={() => setIsDeleteModalOpen(false)}
-        className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-md max-w-md mx-auto mt-20"
+        className="bg-[var(--surface-solid)] text-brand-text p-6 rounded-3xl shadow-glass border border-[var(--border)] max-w-md mx-auto mt-20"
       >
         <h2 className="text-xl font-bold mb-4">{t("confirm_delete_product")}</h2>
 
         <div className="flex justify-between gap-3">
           <button
             onClick={handleDeleteProduct}
-            className="w-full bg-red-600 hover:bg-red-700 text-white p-2 rounded-xl"
+            className="w-full bg-red-600 hover:bg-red-700 text-white p-2.5 rounded-full"
           >
             {t("yes_delete")}
           </button>
@@ -815,9 +815,9 @@ const SingleProduct: FC = () => {
                 e.stopPropagation();
                 setIsZoomOpen(false);
               }}
-              className="absolute top-4 right-6 text-white text-3xl z-50"
+              className="absolute top-4 right-6 text-white text-4xl z-50 hover:text-brand-accent leading-none"
             >
-              ✕
+              âœ•
             </button>
 
             <img
@@ -836,10 +836,11 @@ const SingleProduct: FC = () => {
         onClose={() => setIsEnquiryOpen(false)}
         productName={product?.title}
         productImage={typeof selectedImg === "string" ? selectedImg : undefined}
-        productPrice={product?.price ? `₹${product.price}` : undefined}
+        productPrice={product?.price ? `â‚¹${product.price}` : undefined}
       />
     </motion.div>
   );
 };
 
 export default SingleProduct;
+
